@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project: du lieu, ket qua train va file model (khong commit) ---
+data/
+runs/
+*.pt
+*.pth
+*.onnx
+.venv/

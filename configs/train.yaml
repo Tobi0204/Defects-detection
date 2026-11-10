@@ -1,0 +1,12 @@
+# Cấu hình baseline. Mọi khoá ngoài `model` được truyền thẳng vào YOLO.train().
+# Danh sách tham số: https://docs.ultralytics.com/modes/train/#train-settings
+
+model: yolo11n.pt            # model nano, pretrained trên COCO (transfer learning)
+data: data/processed/neu-det/neu-det.yaml
+epochs: 100
+imgsz: 640                   # ảnh 200x200 được phóng lên 640
+batch: 16                    # giảm xuống 8 nếu báo lỗi hết bộ nhớ GPU (CUDA out of memory)
+seed: 42
+deterministic: true
+project: runs
+name: baseline_yolo11n       # đổi tên này cho mỗi thí nghiệm

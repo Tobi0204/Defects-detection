@@ -1,0 +1,16 @@
+# Cài PyTorch RIÊNG trước, theo lệnh ở https://pytorch.org/get-started/locally/
+# (chọn Windows / Pip / đúng phiên bản CUDA của máy; không có GPU thì chọn CPU).
+# Sau đó: pip install -r requirements.txt
+# Khi mọi thứ chạy ổn, khoá phiên bản bằng: pip freeze > requirements-lock.txt
+
+ultralytics
+opencv-python
+pandas
+matplotlib
+pyyaml
+kagglehub
+jupyter
+gradio
+onnx
+ruff
+pytest
