@@ -1,0 +1,12 @@
+# Thí nghiệm 1: train lâu hơn.
+# So với baseline (configs/train.yaml) CHỈ đổi epochs 100 -> 200.
+# Lý do: ở baseline, epoch tốt nhất là 97/100 nên model có thể chưa hội tụ hẳn.
+
+model: yolo11n.pt
+data: data/processed/neu-det/neu-det.yaml
+epochs: 200
+imgsz: 640
+batch: 16
+seed: 42
+deterministic: true
+name: exp1_epochs200
