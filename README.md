@@ -3,7 +3,7 @@
 Phát hiện và khoanh vùng lỗi bề mặt thép bằng object detection (YOLO), train trên bộ dữ liệu
 **NEU-DET**: 6 loại lỗi (crazing, inclusion, patches, pitted surface, rolled-in scale, scratches).
 
-> Trạng thái: đang làm Giai đoạn 1, setup và chuẩn bị dữ liệu.
+> Trạng thái: đã có baseline, đang làm Giai đoạn 2 (thử nghiệm).
 
 ## Chạy nhanh
 
@@ -40,9 +40,22 @@ data/, runs/ dữ liệu và kết quả train (không commit)
 
 ## Kết quả
 
-| Thí nghiệm | Model | imgsz | mAP50 | mAP50-95 | ms/ảnh |
-|---|---|---|---|---|---|
-| baseline | YOLO11n | 640 | | | |
+Chọn model theo tập **val**; tập **test** chỉ dùng để báo cáo. Train trên Kaggle (Tesla T4), seed 42.
+
+| Thí nghiệm | Model | imgsz | Epoch | mAP50 val | mAP50-95 val | mAP50 test | mAP50-95 test | ms/ảnh (T4) |
+|---|---|---|---|---|---|---|---|---|
+| baseline | YOLO11n | 640 | 100 | 0.739 | 0.435 | 0.795 | 0.449 | 4.3 |
+
+AP theo lớp của baseline trên tập test:
+
+| Lớp | mAP50 | mAP50-95 |
+|---|---|---|
+| scratches | 0.936 | 0.599 |
+| patches | 0.931 | 0.582 |
+| inclusion | 0.886 | 0.483 |
+| pitted_surface | 0.848 | 0.555 |
+| rolled_in_scale | 0.665 | 0.291 |
+| crazing | 0.502 | 0.185 |
 
 ## Dữ liệu
 
