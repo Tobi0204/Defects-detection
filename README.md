@@ -46,8 +46,11 @@ Chọn model theo tập **val**; tập **test** chỉ dùng để báo cáo. Tra
 |---|---|---|---|---|---|---|---|---|
 | baseline | YOLO11n | 640 | 100 | 0.739 | 0.435 | 0.795 | 0.449 | 4.3 |
 | exp1: train lâu hơn | YOLO11n | 640 | 200 | 0.743 | 0.424 | 0.777 | 0.443 | 4.4 |
+| exp2: model lớn hơn | YOLO11s | 640 | 100 | 0.728 | 0.425 | 0.771 | 0.438 | 12.2 |
 
 Kết luận exp1: train 200 epoch không tốt hơn 100 epoch (chênh lệch nằm trong mức dao động ngẫu nhiên), nên giữ baseline.
+
+Kết luận exp2: YOLO11s (9,4 triệu tham số) không chính xác hơn YOLO11n (2,6 triệu) mà chậm hơn 1,5–3 lần (tốc độ đo trên Kaggle dao động giữa các lần đo). Với 1.260 ảnh train, giới hạn nằm ở dữ liệu và nhãn chứ không ở kích thước model. **Model được chọn: baseline YOLO11n.**
 
 AP theo lớp của baseline trên tập test:
 
