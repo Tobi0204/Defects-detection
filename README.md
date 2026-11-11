@@ -45,6 +45,9 @@ Chọn model theo tập **val**; tập **test** chỉ dùng để báo cáo. Tra
 | Thí nghiệm | Model | imgsz | Epoch | mAP50 val | mAP50-95 val | mAP50 test | mAP50-95 test | ms/ảnh (T4) |
 |---|---|---|---|---|---|---|---|---|
 | baseline | YOLO11n | 640 | 100 | 0.739 | 0.435 | 0.795 | 0.449 | 4.3 |
+| exp1: train lâu hơn | YOLO11n | 640 | 200 | 0.743 | 0.424 | 0.777 | 0.443 | 4.4 |
+
+Kết luận exp1: train 200 epoch không tốt hơn 100 epoch (chênh lệch nằm trong mức dao động ngẫu nhiên), nên giữ baseline.
 
 AP theo lớp của baseline trên tập test:
 

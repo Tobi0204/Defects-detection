@@ -1,0 +1,13 @@
+# Thí nghiệm 2: model lớn hơn.
+# So với baseline (configs/train.yaml) CHỈ đổi model yolo11n -> yolo11s.
+# Lý do: exp1 cho thấy train lâu hơn không giúp gì; thử tăng sức chứa của model
+# (YOLO11s khoảng 9,4 triệu tham số so với 2,6 triệu của YOLO11n) cho các lớp khó như crazing, rolled_in_scale.
+
+model: yolo11s.pt
+data: data/processed/neu-det/neu-det.yaml
+epochs: 100
+imgsz: 640
+batch: 16
+seed: 42
+deterministic: true
+name: exp2_yolo11s
