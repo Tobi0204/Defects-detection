@@ -18,6 +18,8 @@ python scripts/download_data.py                    # tải NEU-DET về data/raw
 python scripts/voc_to_yolo.py --overwrite          # VOC -> YOLO, chia 70/15/15, seed 42
 python src/train.py --config configs/train.yaml    # train
 pytest                                             # test
+python scripts/export_and_benchmark.py              # export ONNX + đo tốc độ
+python app/app.py                                  # demo Gradio
 ruff check . && ruff format .                      # lint + format
 ```
 
@@ -35,7 +37,7 @@ ruff check . && ruff format .                      # lint + format
 - Code có hàm thuần (không I/O) thì viết test trong `tests/`.
 
 ## Tiến độ
-- [ ] Giai đoạn 1 (9–15/11): setup, tải dữ liệu, VOC -> YOLO, EDA, baseline chạy được
-- [ ] Giai đoạn 2 (16–22/11): thử nghiệm (kích thước model, imgsz, augmentation)
+- [x] Giai đoạn 1 (9–15/11): setup, tải dữ liệu, VOC -> YOLO, EDA, baseline chạy được
+- [x] Giai đoạn 2 (16–22/11): thử nghiệm (kích thước model, imgsz, augmentation)
 - [ ] Giai đoạn 3 (23–29/11): phân tích lỗi, export ONNX, demo Gradio
 - [ ] Giai đoạn 4 (30/11–6/12): hoàn thiện README, public repo

@@ -12,5 +12,7 @@ kagglehub
 jupyter
 gradio
 onnx
+onnxruntime
+onnxslim
 ruff
 pytest

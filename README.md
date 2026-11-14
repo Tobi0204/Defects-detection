@@ -3,7 +3,9 @@
 Phát hiện và khoanh vùng lỗi bề mặt thép bằng object detection (YOLO), train trên bộ dữ liệu
 **NEU-DET**: 6 loại lỗi (crazing, inclusion, patches, pitted surface, rolled-in scale, scratches).
 
-> Trạng thái: đã có baseline, đang làm Giai đoạn 2 (thử nghiệm).
+> Trạng thái: đã có model, phân tích lỗi, bản ONNX và demo web; đang hoàn thiện.
+
+![Demo phát hiện lỗi](reports/figures/demo.png)
 
 ## Chạy nhanh
 
@@ -62,6 +64,50 @@ AP theo lớp của baseline trên tập test:
 | pitted_surface | 0.848 | 0.555 |
 | rolled_in_scale | 0.665 | 0.291 |
 | crazing | 0.502 | 0.185 |
+
+## Phân tích lỗi (baseline, tập test)
+
+Chi tiết trong `notebooks/02_error_analysis.ipynb`. Ngưỡng conf 0.25, IoU 0.5.
+
+| Lớp | Box thật | Tìm đúng | Khoanh lệch | Bỏ sót | Nhầm lớp | Recall |
+|---|---|---|---|---|---|---|
+| crazing | 99 | 46 | 28 | 25 | 0 | 0.465 |
+| rolled_in_scale | 102 | 64 | 21 | 17 | 0 | 0.627 |
+| pitted_surface | 64 | 49 | 14 | 1 | 0 | 0.766 |
+| inclusion | 151 | 121 | 11 | 19 | 0 | 0.801 |
+| patches | 137 | 119 | 13 | 5 | 0 | 0.869 |
+| scratches | 76 | 72 | 2 | 2 | 0 | 0.947 |
+
+- **Model không nhầm loại lỗi:** mọi sai sót nằm ở vị trí và số lượng box.
+- **crazing và rolled_in_scale:** lỗi lan khắp bề mặt; nhãn chia thành nhiều box một cách tuỳ ý, còn model hay vẽ một box lớn bao nhiều box nhãn. Đây chủ yếu là vấn đề nhãn không nhất quán.
+- **inclusion:** có 29 box báo lỗi ở chỗ không có nhãn, cần rà lại xem có phải nhãn bị bỏ sót không.
+- **Giới hạn:** NEU-DET không có ảnh bề mặt tốt nên chưa đo được tỉ lệ báo động nhầm ở mức sản phẩm.
+
+![Loại lỗi theo lớp](reports/figures/error_types.png)
+
+## Demo và triển khai
+
+```bash
+# Export ONNX, kiểm tra mAP sau export, đo tốc độ PyTorch GPU/CPU và ONNX Runtime CPU
+python scripts/export_and_benchmark.py
+
+# Demo web: tải ảnh lên, xem lỗi được khoanh vùng (http://127.0.0.1:7860)
+python app/app.py
+```
+
+Tốc độ trên laptop (RTX 4070 Laptop GPU, CPU Intel Raptor Lake), mỗi lần 1 ảnh, trung vị trên 100 ảnh test.
+"Tổng" gồm cả tiền xử lý và hậu xử lý (NMS).
+
+| Cấu hình | Inference (ms) | Tổng (ms) | Tổng p95 (ms) | Ảnh/giây |
+|---|---|---|---|---|
+| PyTorch GPU FP32 | 7.3 | 9.9 | 16.3 | 101 |
+| PyTorch GPU FP16 | 8.1 | 10.8 | 15.7 | 93 |
+| PyTorch CPU | 31.5 | 33.6 | 43.0 | 30 |
+| ONNX Runtime CPU | 16.5 | 20.3 | 23.6 | 49 |
+
+- **ONNX Runtime trên CPU nhanh gần gấp đôi PyTorch CPU** (16,5 so với 31,5 ms): chạy được khoảng 49 ảnh/giây mà không cần GPU.
+- **FP16 không nhanh hơn FP32** với model nano và batch 1: GPU chưa được dùng hết, thời gian chủ yếu là chi phí khởi chạy chứ không phải tính toán.
+- Con số 4,3 ms/ảnh trong bảng Kết quả được đo lúc đánh giá theo batch (nhiều ảnh một lượt) trên Kaggle T4, nên thấp hơn độ trễ thực khi xử lý từng ảnh.
 
 ## Dữ liệu
 

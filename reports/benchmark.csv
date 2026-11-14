@@ -1,0 +1,5 @@
+﻿cấu hình,inference_ms (trung vị),tổng_ms (trung vị),tổng_ms (p95),ảnh/giây,thiết bị
+PyTorch GPU FP32,7.27,9.92,16.27,100.8,NVIDIA GeForce RTX 4070 Laptop GPU
+PyTorch GPU FP16,8.14,10.75,15.65,93.1,NVIDIA GeForce RTX 4070 Laptop GPU
+PyTorch CPU,31.45,33.59,43.04,29.8,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+ONNX Runtime CPU,16.51,20.33,23.59,49.2,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
