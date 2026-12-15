@@ -3,7 +3,7 @@
 Phát hiện và khoanh vùng lỗi bề mặt thép bằng object detection (YOLO), train trên bộ dữ liệu
 **NEU-DET**: 6 loại lỗi (crazing, inclusion, patches, pitted surface, rolled-in scale, scratches).
 
-> Trạng thái: đã có model, phân tích lỗi, bản ONNX và demo web; đang hoàn thiện.
+> Trạng thái: hoàn thành phiên bản 1: model YOLO11n, phân tích lỗi, bản ONNX và demo web. Hướng phát triển ở cuối README.
 
 ![Demo phát hiện lỗi](reports/figures/demo.png)
 
@@ -108,6 +108,15 @@ Tốc độ trên laptop (RTX 4070 Laptop GPU, CPU Intel Raptor Lake), mỗi l�
 - **ONNX Runtime trên CPU nhanh gần gấp đôi PyTorch CPU** (16,5 so với 31,5 ms): chạy được khoảng 49 ảnh/giây mà không cần GPU.
 - **FP16 không nhanh hơn FP32** với model nano và batch 1: GPU chưa được dùng hết, thời gian chủ yếu là chi phí khởi chạy chứ không phải tính toán.
 - Con số 4,3 ms/ảnh trong bảng Kết quả được đo lúc đánh giá theo batch (nhiều ảnh một lượt) trên Kaggle T4, nên thấp hơn độ trễ thực khi xử lý từng ảnh.
+
+## Hướng phát triển
+
+- **Dữ liệu và nhãn:** gán nhãn lại crazing và rolled_in_scale cho nhất quán (đây là giới hạn chính theo phân tích lỗi);
+  rà lại 29 box inclusion không có nhãn.
+- **Thí nghiệm còn lại:** tăng `imgsz` và thử augmentation riêng cho lỗi dạng vân lan rộng; chia ảnh thành ô (tiling) cho vân nhỏ.
+- **Triển khai:** INT8 quantization, TensorRT để chạy trên camera biên ở tốc độ dây chuyền.
+- **Đo ở mức sản phẩm:** thêm ảnh bề mặt không lỗi để đo tỉ lệ báo động nhầm.
+- **Lỗi chưa từng gặp:** anomaly detection (ví dụ PatchCore) cho loại lỗi mới có ít ảnh.
 
 ## Dữ liệu
 

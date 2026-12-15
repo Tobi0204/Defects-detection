@@ -38,6 +38,6 @@ ruff check . && ruff format .                      # lint + format
 
 ## Tiến độ
 - [x] Giai đoạn 1 (9–15/11): setup, tải dữ liệu, VOC -> YOLO, EDA, baseline chạy được
-- [x] Giai đoạn 2 (16–22/11): thử nghiệm (kích thước model, imgsz, augmentation)
-- [ ] Giai đoạn 3 (23–29/11): phân tích lỗi, export ONNX, demo Gradio
-- [ ] Giai đoạn 4 (30/11–6/12): hoàn thiện README, public repo
+- [x] Giai đoạn 2 (16–22/11): thử nghiệm (số epoch, kích thước model; imgsz và augmentation để lại, xem README)
+- [x] Giai đoạn 3 (23–29/11): phân tích lỗi, export ONNX, demo Gradio
+- [x] Giai đoạn 4 (30/11–6/12): hoàn thiện README, public repo
